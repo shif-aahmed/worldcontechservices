@@ -81,6 +81,7 @@
   padding: 10px 20px;
   position: relative;
   gap: 40px; /* brings links closer to logo */
+  background-color: #0000009e;
 }
 
 .logo {
@@ -132,6 +133,7 @@
 @media (max-width: 769px) {
   .menuToggle {
     display: block;
+    color: #ebe3e3;
   }
 
   .links {
@@ -161,4 +163,11 @@
   .contactInfo {
     width: 100%; 
   }
+}
+.navbar,.bottomBar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+    transition: 0.3s ease;
+
 }

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>FAQ - World Connect Tech</title>
+  <title>FAQ - Worldcon Tech Services LLC</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- Font Awesome -->
   <link
@@ -27,6 +27,204 @@
       z-index: -1;
     }
 
+    /* ==============================
+       Welcome Call Widget
+       ============================== */
+
+    .call-widget {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      width: 250px;
+      background: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.25);
+      z-index: 9999;
+      overflow: hidden;
+      transform: translateY(100px);
+      opacity: 0;
+      animation: callWidgetSlideIn 1s ease forwards;
+    }
+
+    @keyframes callWidgetSlideIn {
+      from {
+        transform: translateY(100px);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .call-widget-header {
+      display: flex;
+      justify-content: flex-end;
+      padding: 6px 8px 0;
+    }
+
+    .call-widget-close {
+      border: none;
+      background: transparent;
+      font-size: 18px;
+      color: #555;
+      cursor: pointer;
+      line-height: 1;
+      padding: 2px 5px;
+    }
+
+    .call-widget-close:hover {
+      color: #000;
+    }
+
+    .call-widget-content {
+      padding: 3px 15px 15px;
+      text-align: center;
+    }
+
+    .call-widget-icon {
+      width: 40px;
+      height: 40px;
+      margin: 0 auto 8px;
+      border-radius: 50%;
+      background: #3a3a3a;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+    }
+
+    .call-widget-title {
+      margin: 0 0 4px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #222;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .call-widget-text {
+      margin: 0 0 9px;
+      font-size: 12px;
+      color: #555;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .call-widget-phone {
+      display: inline-block;
+      text-decoration: none;
+      color: #ffffff;
+      background: #3a3a3a;
+      padding: 8px 14px;
+      border-radius: 5px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: 'Segoe UI', sans-serif;
+      transition: 0.3s ease;
+    }
+
+    .call-widget-phone:hover {
+      background: #222222;
+      color: #ffffff;
+    }
+
+    /* Minimized Call Widget */
+    .call-widget-tab {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #3a3a3a;
+      color: #ffffff;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      cursor: pointer;
+      box-shadow: 0 5px 16px rgba(0, 0, 0, 0.3);
+      z-index: 9999;
+      border: none;
+    }
+
+    .call-widget-tab:hover {
+      background: #222222;
+    }
+.headerPhone {
+  background: #ff8c00;
+  color: #ffffff !important;
+  padding: 2px 5px;
+  border-radius: 5px; 
+}
+    /* Tablet and Mobile - Show only call icon */
+@media (max-width: 768px) {
+
+  .call-widget {
+    width: 48px;
+    height: 48px;
+    right: 15px;
+    bottom: 15px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+  }
+
+  .call-widget-header,
+  .call-widget-title,
+  .call-widget-text {
+    display: none;
+  }
+
+  .call-widget-content {
+    padding: 0;
+    width: 48px;
+    height: 48px;
+  }
+
+  .call-widget-icon {
+    width: 48px;
+    height: 48px;
+    margin: 0;
+    border-radius: 50%;
+    font-size: 19px;
+    background: #ffffff;
+    color: #000000;
+    pointer-events: none;
+  }
+
+  .call-widget-phone {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: transparent;
+    font-size: 0;
+    z-index: 10;
+  }
+
+  .call-widget-phone:hover {
+    background: transparent;
+    color: transparent;
+  }
+
+  .call-widget-tab {
+    right: 15px;
+    bottom: 15px;
+  }
+}
+    .call-widget.hidden,
+    .call-widget-tab.hidden {
+      display: none !important;
+    }
+
   </style>
    <link rel="stylesheet" href="./styles/main.css" />
    <link rel="stylesheet" href="./styles/Faq.css" />
@@ -46,215 +244,311 @@
     <!-- TOP BAR -->
     <div class="topBar">
       <div class="contactInfo">
-        <a href="tel:8883385011">
-          <i class="fas fa-phone-alt"></i> 8883385011
-        </a>
+        <a href="tel:+18442359639"class="headerPhone">
+  <i class="fas fa-phone-alt"></i><span style="font-size: 14px;font-family:'Segoe UI';font-weight: normal;">Toll-Free:</span> +1 (844) 235-9639
+</a>
 
-        <a href="mailto:info@worldcontechllc.com">
-          <i class="fas fa-envelope"></i> info@worldcontechllc.com
+
+        <a href="mailto:info@worldcontechservices.com">
+          <i class="fas fa-envelope"></i> info@worldcontechservices.com
         </a>
 
         <a
-          href="https://www.google.com/maps?q=141+E+26TH+St,+Erie,+PA+16504"
-          target="_blank"
-        >
-          <i class="fas fa-map-marker-alt"></i> 141 E 26TH St, Erie, PA 16504
-        </a>
+          href="https://www.google.com/maps?q=141+E+26TH+St,+Erie,+PA+16504" 
+          target="_blank" 
+        > 
+          <i class="fas fa-map-marker-alt"></i> 141 E 26TH St, Erie, PA 16504 
+        </a> 
+      </div> 
+ 
+      <div class="socials"> 
+        <i class="fab fa-facebook-f"></i> 
+        <i class="fab fa-instagram"></i> 
+      </div> 
+    </div> 
+ 
+    <!-- BOTTOM BAR --> 
+    <div class="bottomBar"> 
+      <div class="logo"> 
+        <img src="./assets/logo-white.png" alt="Logo" id="logoImg" /> 
+      </div> 
+ 
+      <div class="menuToggle" id="menuToggle"> 
+        ☰ 
+      </div> 
+ 
+      <div class="links" id="navLinks"> 
+        <a href="index.html" class="link ">Home</a> 
+        <a href="about.html" class="link ">About Us</a> 
+        <a href="services.html" class="link">Services</a> 
+        <a href="faq.html" class="link active">FAQ</a> 
+        <a href="contact.html" class="link">Contact Us</a> 
+      </div> 
+    </div> 
+ 
+  </nav> 
+ 
+  <div class="faqPage"> 
+       
+      <h1 class="faqHeading">Frequently Asked Questions</h1> 
+ 
+       
+      <div class="faqContent"> 
+ 
+        <h2>How can I get a combined Internet and cable TV package?</h2> 
+        <p> 
+          Some online deals include discounted rates and special perks when you combine cable TV with additional services. We provide access to the best bundle offers from top providers across the country. Reach out to us to learn about the premier combined packages available! 
+        </p> 
+ 
+        <h2>How can I save by subscribing to Internet and TV together?</h2> 
+        <p> 
+          Our partner companies offer bundled Internet and TV plans that are typically more affordable than buying each service separately. We guide you in choosing a plan that could help reduce your costs. Curious about how much you can save by bundling TV, internet, and phone services? Contact us today! 
+        </p> 
+ 
+        <h2>Can I choose any plan from major service providers?</h2> 
+        <p> 
+          Not every plan or promotion from major providers is available in every region. Nevertheless, our experts are ready to assist you in finding the best Internet and TV packages in your area. Call us to get details on the most cost-effective and suitable offers near you! 
+        </p> 
+ 
+        <h2>What other services are available in my area?</h2> 
+        <p> 
+          You can access premium cable TV, high-speed Internet, and digital home phone services. Enjoy unlimited local calls, extended talking time, and superior voice quality. Unsure about affordable international calling options? Reach out to us for guidance. 
+        </p> 
+ 
+        <h2>What are the best Internet deals in my area?</h2> 
+        <p> 
+          Finding top Internet offers can be challenging, but we simplify the process. We help you explore local TV and Internet providers’ deals to secure the package that fits your needs. Check out our cost-effective plans, or give us a call to craft a personalized solution! 
+        </p> 
+ 
+        <h2>What types of Internet plans can I choose from?</h2> 
+        <p> 
+          We provide Internet packages and special deals tailored to your usage and household requirements. Whether you are an avid gamer needing a fast, reliable connection, or a casual user seeking the most affordable option, we have the ideal plan for you. Use our free service to find and request the best Internet offer in your area! 
+        </p> 
+ 
+      </div> 
+    </div> 
+  </div> 
+
+<section class="retailersSection"> 
+ 
+  <div class="retailersContainer"> 
+ 
+    <div class="retailerLogo"> 
+      <img src="./assets/optimum.png" alt="Retailer 1" /> 
+    </div> 
+ 
+    <div class="retailerLogo"> 
+      <img src="./assets/spectrumbusiness.png" alt="Retailer 2" /> 
+    </div> 
+ 
+    <div class="retailerLogo"> 
+      <img src="./assets/frontier.png" alt="Retailer 3" /> 
+    </div> 
+ 
+    <div class="retailerLogo"> 
+      <img src="./assets/brightspeed.png" alt="Retailer 4" /> 
+    </div> 
+ 
+    <div class="retailerLogo"> 
+      <img src="./assets/earthlink.png" alt="Retailer 5" /> 
+    </div> 
+ 
+    <div class="retailerLogo"> 
+      <img src="./assets/kinetic.png" alt="Retailer 6" /> 
+    </div> 
+ 
+  </div> 
+</section> 
+
+<footer class="footer"> 
+  <div class="footerContainer"> 
+ 
+    <!-- Column 1 --> 
+    <div class="footerCol"> 
+      <div class="footerLogo"> 
+        <img src="assets/logo.png" alt="Logo"> 
+      </div> 
+ 
+      <p class="footerText"> 
+        Worldcon Tech Services LLC is your one-stop shop for TV, internet, and phone 
+        services. We provide the best deals in your area. 
+      </p> 
+ 
+      <div class="footerSocials"> 
+        <a href="#" class="socialIcon"> 
+          <i class="fab fa-facebook-f"></i> 
+        </a> 
+        <a href="#" class="socialIcon"> 
+          <i class="fab fa-instagram"></i> 
+        </a> 
+      </div> 
+    </div> 
+ 
+    <!-- Column 2 --> 
+    <div class="footerCol"> 
+      <h4>Quick Links</h4> 
+ 
+      <div class="footerLinks"> 
+        <a href="index.html" class="footerLink">Home</a> 
+        <a href="about.html" class="footerLink">About Us</a> 
+        <a href="services.html" class="footerLink">Services</a> 
+        <a href="faq.html" class="footerLink active">FAQs</a> 
+        <a href="contact.html" class="footerLink">Contact Us</a> 
+      </div> 
+    </div> 
+ 
+    <!-- Column 3 --> 
+    <div class="footerCol"> 
+      <h4>Get in connect</h4> 
+ 
+      <p class="footerText"> 
+        <a href="tel:+18442359639"><span style="font-size: 14px;font-family:'Segoe UI';font-weight: bold;">Toll-Free: +1 (844) 235-9639</span></a> 
+        <a href="mailto:info@worldcontechservices.com"> 
+          info@worldcontechservices.com 
+        </a> 
+        <br><br> 
+        Don't miss our future updates. 
+      </p> 
+    </div> 
+ 
+  </div> 
+</footer> 
+
+  <!-- ==========================================
+       WELCOME CALL WIDGET
+       ========================================== -->
+
+  <div class="call-widget" id="callWidget">
+
+    <div class="call-widget-header">
+      <button
+        class="call-widget-close"
+        id="callWidgetClose"
+        aria-label="Close call widget"
+      >
+        ×
+      </button>
+    </div>
+
+    <div class="call-widget-content">
+
+      <div class="call-widget-icon">
+        <i class="fas fa-phone-alt"></i>
       </div>
 
-      <div class="socials">
-        <i class="fab fa-facebook-f"></i>
-        <i class="fab fa-instagram"></i>
-      </div>
-    </div>
+      <h3 class="call-widget-title">
+        Need Help?
+      </h3>
 
-    <!-- BOTTOM BAR -->
-    <div class="bottomBar">
-      <div class="logo">
-        <img src="./assets/logo-white.png" alt="Logo" id="logoImg" />
-      </div>
-
-      <div class="menuToggle" id="menuToggle">
-        ☰
-      </div>
-
-      <div class="links" id="navLinks">
-        <a href="index.html" class="link ">Home</a>
-        <a href="about.html" class="link ">About Us</a>
-        <a href="services.html" class="link">Services</a>
-        <a href="faq.html" class="link active">FAQ</a>
-        <a href="contact.html" class="link">Contact Us</a>
-      </div>
-    </div>
-
-  </nav>
-
-  <div class="faqPage">
-      
-      <h1 class="faqHeading">Frequently Asked Questions</h1>
-
-      
-      <div class="faqContent">
-
-        <h2>How can I get a combined Internet and cable TV package?</h2>
-        <p>
-          Some online deals include discounted rates and special perks when you combine cable TV with additional services. We provide access to the best bundle offers from top providers across the country. Reach out to us to learn about the premier combined packages available!
-        </p>
-
-        <h2>How can I save by subscribing to Internet and TV together?</h2>
-        <p>
-          Our partner companies offer bundled Internet and TV plans that are typically more affordable than buying each service separately. We guide you in choosing a plan that could help reduce your costs. Curious about how much you can save by bundling TV, internet, and phone services? Contact us today!
-        </p>
-
-        <h2>Can I choose any plan from major service providers?</h2>
-        <p>
-          Not every plan or promotion from major providers is available in every region. Nevertheless, our experts are ready to assist you in finding the best Internet and TV packages in your area. Call us to get details on the most cost-effective and suitable offers near you!
-        </p>
-
-        <h2>What other services are available in my area?</h2>
-        <p>
-          You can access premium cable TV, high-speed Internet, and digital home phone services. Enjoy unlimited local calls, extended talking time, and superior voice quality. Unsure about affordable international calling options? Reach out to us for guidance.
-        </p>
-
-        <h2>What are the best Internet deals in my area?</h2>
-        <p>
-          Finding top Internet offers can be challenging, but we simplify the process. We help you explore local TV and Internet providers’ deals to secure the package that fits your needs. Check out our cost-effective plans, or give us a call to craft a personalized solution!
-        </p>
-
-        <h2>What types of Internet plans can I choose from?</h2>
-        <p>
-          We provide Internet packages and special deals tailored to your usage and household requirements. Whether you are an avid gamer needing a fast, reliable connection, or a casual user seeking the most affordable option, we have the ideal plan for you. Use our free service to find and request the best Internet offer in your area!
-        </p>
-
-      </div>
-    </div>
-  </div>
-<section class="retailersSection">
-
-  <div class="retailersContainer">
-
-    <div class="retailerLogo">
-      <img src="./assets/optimum.png" alt="Retailer 1" />
-    </div>
-
-    <div class="retailerLogo">
-      <img src="./assets/spectrumbusiness.png" alt="Retailer 2" />
-    </div>
-
-    <div class="retailerLogo">
-      <img src="./assets/frontier.png" alt="Retailer 3" />
-    </div>
-
-    <div class="retailerLogo">
-      <img src="./assets/brightspeed.png" alt="Retailer 4" />
-    </div>
-
-    <div class="retailerLogo">
-      <img src="./assets/earthlink.png" alt="Retailer 5" />
-    </div>
-
-    <div class="retailerLogo">
-      <img src="./assets/kinetic.png" alt="Retailer 6" />
-    </div>
-
-  </div>
-</section>
-<footer class="footer">
-  <div class="footerContainer">
-
-    <!-- Column 1 -->
-    <div class="footerCol">
-      <div class="footerLogo">
-        <img src="assets/logo.png" alt="Logo">
-      </div>
-
-      <p class="footerText">
-        World Connect Tech is your one-stop shop for TV, internet, and phone
-        services. We provide the best deals in your area.
+      <p class="call-widget-text">
+        Speak to a Consultant Now! 📞
       </p>
 
-      <div class="footerSocials">
-        <a href="#" class="socialIcon">
-          <i class="fab fa-facebook-f"></i>
-        </a>
-        <a href="#" class="socialIcon">
-          <i class="fab fa-instagram"></i>
-        </a>
-      </div>
-    </div>
+      <a
+        href="tel:+18442359639"
+        class="call-widget-phone"
+      >
+        +1 (844) 235-9639
+      </a>
 
-    <!-- Column 2 -->
-    <div class="footerCol">
-      <h4>Quick Links</h4>
-
-      <div class="footerLinks">
-        <a href="index.html" class="footerLink">Home</a>
-        <a href="about.html" class="footerLink">About Us</a>
-        <a href="services.html" class="footerLink">Services</a>
-        <a href="faq.html" class="footerLink active">FAQs</a>
-        <a href="contact.html" class="footerLink">Contact Us</a>
-      </div>
-    </div>
-
-    <!-- Column 3 -->
-    <div class="footerCol">
-      <h4>Get in connect</h4>
-
-      <p class="footerText">
-        <a href="tel:8883385011">888-338-5011</a>
-        <br>
-        <a href="mailto:info@worldcontechllc.com">
-          info@worldcontechllc.com
-        </a>
-        <br><br>
-        Don't miss our future updates.
-      </p>
     </div>
 
   </div>
-</footer>
 
-  <!-- Vanta Initialization Script -->
+  <!-- Minimized Call Widget -->
+  <button
+    class="call-widget-tab"
+    id="callWidgetTab"
+    aria-label="Open call widget"
+  >
+    <i class="fas fa-phone-alt"></i>
+  </button>
+ 
+  <!-- Vanta Initialization Script --> 
+  <script> 
+    let vantaEffect; 
+ 
+    function initVanta() { 
+      const isMobile = window.innerWidth < 768; 
+ 
+          vantaEffect = VANTA.NET({ 
+  el: "#vanta-bg", 
+  mouseControls: true, 
+  touchControls: true, 
+  gyroControls: false, 
+  minHeight: 500, 
+  minWidth: 200, 
+  scale: 1.0, 
+  scaleMobile: 1.0,  
+  points: isMobile ? 4.0 : 8.0, // ✅ reduce density 
+  maxDistance: isMobile ? 20.0 : 30.0, 
+  spacing: isMobile ? 22.0 : 30.0, // ✅ MUCH more spacing 
+  color: 0xffffff, 
+  backgroundColor: 0x3a3a3a 
+}); 
+    } 
+ 
+    initVanta(); 
+ 
+    window.addEventListener("resize", function () { 
+      if (vantaEffect) vantaEffect.destroy(); 
+      initVanta(); 
+    }); 
+  </script> 
+
+<script> 
+  // Get the toggle button and links container 
+  const menuToggle = document.getElementById('menuToggle'); 
+  const navLinks = document.getElementById('navLinks'); 
+ 
+  // Toggle 'show' class on click 
+  menuToggle.addEventListener('click', () => { 
+    navLinks.classList.toggle('show'); 
+  }); 
+</script> 
+
+  <!-- Welcome Call Widget Script -->
   <script>
-    let vantaEffect;
+    const callWidget = document.getElementById('callWidget');
+    const callWidgetClose = document.getElementById('callWidgetClose');
+    const callWidgetTab = document.getElementById('callWidgetTab');
 
-    function initVanta() {
-      const isMobile = window.innerWidth < 768;
+    // Close the main widget and show the small tab
+    callWidgetClose.addEventListener('click', () => {
+      callWidget.style.display = 'none';
+      callWidgetTab.style.display = 'flex';
+    });
 
-          vantaEffect = VANTA.NET({
-  el: "#vanta-bg",
-  mouseControls: true,
-  touchControls: true,
-  gyroControls: false,
-  minHeight: 500,
-  minWidth: 200,
-  scale: 1.0,
-  scaleMobile: 1.0, 
-  points: isMobile ? 4.0 : 8.0, // ✅ reduce density
-  maxDistance: isMobile ? 20.0 : 30.0,
-  spacing: isMobile ? 22.0 : 30.0, // ✅ MUCH more spacing
-  color: 0xffffff,
-  backgroundColor: 0x3a3a3a
-});
-    }
-
-    initVanta();
-
-    window.addEventListener("resize", function () {
-      if (vantaEffect) vantaEffect.destroy();
-      initVanta();
+    // Reopen the main widget
+    callWidgetTab.addEventListener('click', () => {
+      callWidget.style.display = 'flex';
+      callWidgetTab.style.display = 'none';
     });
   </script>
-<script>
-  // Get the toggle button and links container
-  const menuToggle = document.getElementById('menuToggle');
-  const navLinks = document.getElementById('navLinks');
 
-  // Toggle 'show' class on click
-  menuToggle.addEventListener('click', () => {
-    navLinks.classList.toggle('show');
-  });
-</script>
+  <!-- Hide Call Widget when Footer is visible -->
+  <script>
+    const footer = document.querySelector('.footer');
 
-</body>
+    const footerObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          callWidget.classList.add('hidden');
+          callWidgetTab.classList.add('hidden');
+        } else {
+          if (callWidget.style.display !== 'none') {
+            callWidget.classList.remove('hidden');
+          } else {
+            callWidgetTab.classList.remove('hidden');
+          }
+        }
+      });
+    }, {
+      threshold: 0.1
+    });
+
+    footerObserver.observe(footer);
+  </script>
+ 
+</body> 
 </html>

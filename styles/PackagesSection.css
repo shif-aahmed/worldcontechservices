@@ -202,7 +202,25 @@
   border-radius: 0px 11px 0 5px;
   font-size: 12px;
 }
+.packageCallButton {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 10px 16px;
+  background-color: #b00000;
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: 'Segoe UI', sans-serif;
+  transition: 0.3s ease;
+}
 
+.packageCallButton:hover {
+  background: #e67e00;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
 /* ===================== */
 /* RESPONSIVE FIXES */
 @media (max-width: 768px) {

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Services - World Connect Tech</title>
+  <title>Services - Worldcon Tech Services LLC</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- Font Awesome -->
   <link
@@ -28,13 +28,270 @@
       z-index: -1;
     }
 
-  </style>
-   <link rel="stylesheet" href="./styles/main.css" />
-   <link rel="stylesheet" href="./styles/About.css" />
-     <link rel="stylesheet" href="./styles/Navbar.css" />
-       <link rel="stylesheet" href="./styles/PackagesSection.css" />
-  <link rel="stylesheet" href="./styles/Footer.css" />
+    /* ==============================
+       Welcome Call Widget
+       ============================== */
 
+    .call-widget {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      width: 250px;
+      background: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.25);
+      z-index: 9999;
+      overflow: hidden;
+      transform: translateY(100px);
+      opacity: 0;
+      animation: callWidgetSlideIn 1s ease forwards;
+    }
+
+    @keyframes callWidgetSlideIn {
+      from {
+        transform: translateY(100px);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .call-widget-header {
+      display: flex;
+      justify-content: flex-end;
+      padding: 6px 8px 0;
+    }
+
+    .call-widget-close {
+      border: none;
+      background: transparent;
+      font-size: 18px;
+      color: #555;
+      cursor: pointer;
+      line-height: 1;
+      padding: 2px 5px;
+    }
+
+    .call-widget-close:hover {
+      color: #000;
+    }
+
+    .call-widget-content {
+      padding: 3px 15px 15px;
+      text-align: center;
+    }
+
+    .call-widget-icon {
+      width: 40px;
+      height: 40px;
+      margin: 0 auto 8px;
+      border-radius: 50%;
+      background: #3a3a3a;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+    }
+
+    .call-widget-title {
+      margin: 0 0 4px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #222;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .call-widget-text {
+      margin: 0 0 9px;
+      font-size: 12px;
+      color: #555;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .call-widget-phone {
+      display: inline-block;
+      text-decoration: none;
+      color: #ffffff;
+      background: #3a3a3a;
+      padding: 8px 14px;
+      border-radius: 5px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: 'Segoe UI', sans-serif;
+      transition: 0.3s ease;
+    }
+
+    .call-widget-phone:hover {
+      background: #222222;
+      color: #ffffff;
+    }
+
+    /* Minimized Call Widget */
+    .call-widget-tab {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #3a3a3a;
+      color: #ffffff;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      cursor: pointer;
+      box-shadow: 0 5px 16px rgba(0, 0, 0, 0.3);
+      z-index: 9999;
+      border: none;
+    }
+
+    .call-widget-tab:hover {
+      background: #222222;
+    }
+
+    .headerPhone {
+      background: #ff8c00;
+      color: #ffffff !important;
+      padding: 2px 5px;
+      border-radius: 5px; 
+    }
+
+    /* CTA Banners */
+    .services-cta {
+      width: 90%;
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 22px 25px;
+      background: transparent;
+      color: #ffffff;
+      border-radius: 10px;
+      text-align: center;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .services-cta h3 {
+      margin: 0 0 8px;
+      font-size: 30px;
+      font-weight: 700;
+    }
+
+    .services-cta p {
+      margin: 0 0 15px;
+      font-size: 18px;
+    }
+
+    .services-cta a {
+      display: inline-block;
+      text-decoration: none;
+      background: #b00000;
+      color: #fcfafa;
+      padding: 10px 18px;
+      border-radius: 5px;
+      font-size: 14px;
+      font-weight: 700;
+      transition: 0.3s ease;
+    }
+
+    .services-cta a:hover {
+      background: #e67e00;
+      color: #ffffff;
+    }
+
+    @media (max-width: 768px) {
+      .services-cta {
+        width: 85%;
+        padding: 18px 15px;
+      }
+
+      .services-cta h3 {
+        font-size: 18px;
+      }
+
+      .services-cta p {
+        font-size: 13px;
+      }
+    }
+
+    /* Tablet and Mobile - Show only call icon */
+@media (max-width: 768px) {
+
+  .call-widget {
+    width: 48px;
+    height: 48px;
+    right: 15px;
+    bottom: 15px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+  }
+
+  .call-widget-header,
+  .call-widget-title,
+  .call-widget-text {
+    display: none;
+  }
+
+  .call-widget-content {
+    padding: 0;
+    width: 48px;
+    height: 48px;
+  }
+
+  .call-widget-icon {
+    width: 48px;
+    height: 48px;
+    margin: 0;
+    border-radius: 50%;
+    font-size: 19px;
+    background: #ffffff;
+    color: #000000;
+    pointer-events: none;
+  }
+
+  .call-widget-phone {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: transparent;
+    font-size: 0;
+    z-index: 10;
+  }
+
+  .call-widget-phone:hover {
+    background: transparent;
+    color: transparent;
+  }
+
+  .call-widget-tab {
+    right: 15px;
+    bottom: 15px;
+  }
+}
+
+    .call-widget.hidden,
+    .call-widget-tab.hidden {
+      display: none !important;
+    }
+
+  </style>
+
+  <link rel="stylesheet" href="./styles/main.css" />
+  <link rel="stylesheet" href="./styles/About.css" />
+  <link rel="stylesheet" href="./styles/Navbar.css" />
+  <link rel="stylesheet" href="./styles/PackagesSection.css" />
+  <link rel="stylesheet" href="./styles/Footer.css" />
   <link rel="stylesheet" href="./styles/RetailersSection.css" />
 
 </head>
@@ -49,270 +306,479 @@
     <!-- TOP BAR -->
     <div class="topBar">
       <div class="contactInfo">
-        <a href="tel:8883385011">
-          <i class="fas fa-phone-alt"></i> 8883385011
+
+        <a href="tel:+18442359639"class="headerPhone">
+          <i class="fas fa-phone-alt"></i><span style="font-size: 14px;font-family:'Segoe UI';font-weight: normal;">Toll-Free:</span> +1 (844) 235-9639
         </a>
 
-        <a href="mailto:info@worldcontechllc.com">
-          <i class="fas fa-envelope"></i> info@worldcontechllc.com
+        <a href="mailto:info@worldcontechservices.com">
+          <i class="fas fa-envelope"></i> info@worldcontechservices.com
         </a>
 
         <a
-          href="https://www.google.com/maps?q=141+E+26TH+St,+Erie,+PA+16504"
-          target="_blank"
-        >
-          <i class="fas fa-map-marker-alt"></i> 141 E 26TH St, Erie, PA 16504
-        </a>
-      </div>
+          href="https://www.google.com/maps?q=141+E+26TH+St,+Erie,+PA+16504" 
+          target="_blank" 
+        > 
+          <i class="fas fa-map-marker-alt"></i> 141 E 26TH St, Erie, PA 16504 
+        </a> 
 
-      <div class="socials">
-        <i class="fab fa-facebook-f"></i>
-        <i class="fab fa-instagram"></i>
-      </div>
-    </div>
+      </div> 
+ 
+      <div class="socials"> 
+        <i class="fab fa-facebook-f"></i> 
+        <i class="fab fa-instagram"></i> 
+      </div> 
+    </div> 
+ 
+    <!-- BOTTOM BAR --> 
+    <div class="bottomBar"> 
 
-    <!-- BOTTOM BAR -->
-    <div class="bottomBar">
-      <div class="logo">
-        <img src="./assets/logo-white.png" alt="Logo" id="logoImg" />
-      </div>
+      <div class="logo"> 
+        <img src="./assets/logo-white.png" alt="Logo" id="logoImg" /> 
+      </div> 
+ 
+      <div class="menuToggle" id="menuToggle"> 
+        ☰ 
+      </div> 
+ 
+      <div class="links" id="navLinks"> 
+        <a href="index.html" class="link ">Home</a> 
+        <a href="about.html" class="link ">About Us</a> 
+        <a href="services.html" class="link active">Services</a> 
+        <a href="faq.html" class="link">FAQ</a> 
+        <a href="contact.html" class="link">Contact Us</a> 
+      </div> 
 
-      <div class="menuToggle" id="menuToggle">
-        ☰
-      </div>
+    </div> 
+ 
+  </nav> 
+ 
+  <section class="servicesPage"> 
+ 
+  <!-- HEADER SECTION --> 
+  <div class="headerSection"> 
 
-      <div class="links" id="navLinks">
-        <a href="index.html" class="link ">Home</a>
-        <a href="about.html" class="link ">About Us</a>
-        <a href="services.html" class="link active">Services</a>
-        <a href="faq.html" class="link">FAQ</a>
-        <a href="contact.html" class="link">Contact Us</a>
-      </div>
-    </div>
+    <h1> 
+      Exciting live sports and entertaining TV shows for your closest companions 
+    </h1> 
+ 
+    <img src="assets/livesport.png" alt="Live Sports" class="headerImage"> 
+ 
+    <h2>4K Ultra HD Quality</h2> 
+ 
+    <p class="headerText"> 
+      Watch the most recent live sports and special occasions from across the globe. 
+      Acquire entry to numerous on-demand series and films to indulge in an excellent TV watching experience. 
+    </p> 
 
-  </nav>
+  </div> 
+ 
+  <!-- SERVICES CARDS --> 
+  <div class="servicesSection"> 
+ 
+    <div class="serviceCard"> 
+      <h3>Exciting live sports and entertaining TV shows for your closest companions</h3> 
+      <p> 
+        Watch the most recent live sports and special occasions from across the globe. 
+        Acquire entry to numerous on-demand series and films to indulge in an excellent TV watching experience. 
+      </p> 
+    </div> 
+ 
+    <div class="serviceCard"> 
+      <h3>Residential telephone service</h3> 
+      <p> 
+        Maintain connectivity throughout dependable digital telephone services, endless local calls, 
+        cost-effective international permanent charges, and enhanced calling capabilities. 
+      </p> 
+    </div> 
+ 
+    <div class="serviceCard"> 
+      <h3>Cable TV & Internet</h3> 
+      <p> 
+        Obtain top-notch amusement for loved ones and companions and ultra-swift internet connectivity 
+        for streaming videos and engaging in online gaming at remarkable prices. 
+      </p> 
+    </div> 
+ 
+  </div> 
 
-  <section class="servicesPage">
-
-  <!-- HEADER SECTION -->
-  <div class="headerSection">
-    <h1>
-      Exciting live sports and entertaining TV shows for your closest companions
-    </h1>
-
-    <img src="assets/livesport.png" alt="Live Sports" class="headerImage">
-
-    <h2>4K Ultra HD Quality</h2>
-
-    <p class="headerText">
-      Watch the most recent live sports and special occasions from across the globe.
-      Acquire entry to numerous on-demand series and films to indulge in an excellent TV watching experience.
-    </p>
+  <!-- CTA BANNER - MIDDLE -->
+  <div class="services-cta">
+    <h3>Looking for the fastest internet in your area?</h3>
+    <p>Call our experts toll-free at +1 (844) 235-9639 for a quick quote!</p>
+    <a href="tel:+18442359639">Call Toll-Free Now</a>
   </div>
 
-  <!-- SERVICES CARDS -->
-  <div class="servicesSection">
+  <!-- PACKAGES SECTION PLACEHOLDER --> 
+  <div class="packagesSectionPlaceholder"> 
+    <!-- You can paste your PackagesSection HTML here --> 
+  </div> 
+ 
+</section> 
 
-    <div class="serviceCard">
-      <h3>Exciting live sports and entertaining TV shows for your closest companions</h3>
-      <p>
-        Watch the most recent live sports and special occasions from across the globe.
-        Acquire entry to numerous on-demand series and films to indulge in an excellent TV watching experience.
-      </p>
-    </div>
+<section class="packagesSection" id="packagesSection"> 
 
-    <div class="serviceCard">
-      <h3>Residential telephone service</h3>
-      <p>
-        Maintain connectivity throughout dependable digital telephone services, endless local calls,
-        cost-effective international permanent charges, and enhanced calling capabilities.
-      </p>
-    </div>
+  <h2 class="packagesHeading">Select Your Preferred Plan</h2> 
+ 
+  <div class="packagesCards"> 
 
-    <div class="serviceCard">
-      <h3>Cable TV & Internet</h3>
-      <p>
-        Obtain top-notch amusement for loved ones and companions and ultra-swift internet connectivity
-        for streaming videos and engaging in online gaming at remarkable prices.
-      </p>
-    </div>
+    <div class="packageCard triplePlayCard" onclick="openPackage('single')"> 
+      <h3>Single Play</h3> 
+      <p>Internet / Mobile / TV</p> 
 
-  </div>
+      <div class="tripleIcons"> 
+        <i class="fas fa-wifi"></i> 
+        <i class="fas fa-mobile-alt"></i> 
+        <i class="fas fa-tv"></i> 
+      </div> 
 
-  <!-- PACKAGES SECTION PLACEHOLDER -->
-  <div class="packagesSectionPlaceholder">
-    <!-- You can paste your PackagesSection HTML here -->
-  </div>
+      <a
+        href="tel:+18442359639"
+        class="packageCallButton"
+        onclick="event.stopPropagation();"
+      >
+        Call Now to Claim This Deal
+      </a>
 
-</section>
-<section class="packagesSection" id="packagesSection">
-  <h2 class="packagesHeading">Select Your Preferred Plan</h2>
+    </div> 
+ 
+    <div class="packageCard triplePlayCard" onclick="openPackage('double')"> 
+      <h3>Double Play</h3> 
+      <p>Internet / Mobile / TV</p> 
 
-  <div class="packagesCards">
-    <div class="packageCard triplePlayCard" onclick="openPackage('single')">
-      <h3>Single Play</h3>
-      <p>Internet / Mobile / TV</p>
-      <div class="tripleIcons">
-        <i class="fas fa-wifi"></i>
-        <i class="fas fa-mobile-alt"></i>
-        <i class="fas fa-tv"></i>
-      </div>
-    </div>
+      <div class="tripleIcons"> 
+        <i class="fas fa-wifi"></i> 
+        <i class="fas fa-mobile-alt"></i> 
+        <i class="fas fa-tv"></i> 
+      </div> 
 
-    <div class="packageCard triplePlayCard" onclick="openPackage('double')">
-      <h3>Double Play</h3>
-      <p>Internet / Mobile / TV</p>
-      <div class="tripleIcons">
-        <i class="fas fa-wifi"></i>
-        <i class="fas fa-mobile-alt"></i>
-        <i class="fas fa-tv"></i>
-      </div>
-    </div>
+      <a
+        href="tel:+18442359639"
+        class="packageCallButton"
+        onclick="event.stopPropagation();"
+      >
+        Call Now to Claim This Deal
+      </a>
 
-    <div class="packageCard triplePlayCard" onclick="openPackage('triple')">
-      <h3>Triple Play</h3>
-      <p>Internet / Mobile / TV</p>
-      <div class="tripleIcons">
-        <i class="fas fa-wifi"></i>
-        <i class="fas fa-mobile-alt"></i>
-        <i class="fas fa-tv"></i>
-      </div>
-    </div>
-  </div>
-</section>
+    </div> 
+ 
+    <div class="packageCard triplePlayCard" onclick="openPackage('triple')"> 
+      <h3>Triple Play</h3> 
+      <p>Internet / Mobile / TV</p> 
 
-<!-- MODAL -->
-<div class="packageModalOverlay" id="packageModalOverlay">
-  <div class="packageModal tripleModal">
-    <button class="closeModal" onclick="closePackage()">✕</button>
-    <div id="modalContent"></div>
-  </div>
+      <div class="tripleIcons"> 
+        <i class="fas fa-wifi"></i> 
+        <i class="fas fa-mobile-alt"></i> 
+        <i class="fas fa-tv"></i> 
+      </div> 
+
+      <a
+        href="tel:+18442359639"
+        class="packageCallButton"
+        onclick="event.stopPropagation();"
+      >
+        Call Now to Claim This Deal
+      </a>
+
+    </div> 
+
+  </div> 
+
+</section> 
+ 
+<!-- MODAL --> 
+<div class="packageModalOverlay" id="packageModalOverlay"> 
+
+  <div class="packageModal tripleModal"> 
+
+    <button class="closeModal" onclick="closePackage()">✕</button> 
+
+    <div id="modalContent"></div> 
+
+  </div> 
+
+</div> 
+
+<!-- CTA BANNER - END -->
+<div class="services-cta">
+  <h3>Ready to find the best deal for you?</h3>
+  <p>Call our experts toll-free at +1 (844) 235-9639 and get started today!</p>
+  <a href="tel:+18442359639">Call Toll-Free Now</a>
 </div>
-  <div class="retailersContainer">
 
-    <div class="retailerLogo">
-      <img src="./assets/optimum.png" alt="Retailer 1" />
-    </div>
+<div class="retailersContainer"> 
+ 
+    <div class="retailerLogo"> 
+      <img src="./assets/optimum.png" alt="Retailer 1" /> 
+    </div> 
+ 
+    <div class="retailerLogo"> 
+      <img src="./assets/spectrumbusiness.png" alt="Retailer 2" /> 
+    </div> 
+ 
+    <div class="retailerLogo"> 
+      <img src="./assets/frontier.png" alt="Retailer 3" /> 
+    </div> 
+ 
+    <div class="retailerLogo"> 
+      <img src="./assets/brightspeed.png" alt="Retailer 4" /> 
+    </div> 
+ 
+    <div class="retailerLogo"> 
+      <img src="./assets/earthlink.png" alt="Retailer 5" /> 
+    </div> 
+ 
+    <div class="retailerLogo"> 
+      <img src="./assets/kinetic.png" alt="Retailer 6" /> 
+    </div> 
+ 
+</div> 
+</section> 
 
-    <div class="retailerLogo">
-      <img src="./assets/spectrumbusiness.png" alt="Retailer 2" />
-    </div>
+<footer class="footer"> 
 
-    <div class="retailerLogo">
-      <img src="./assets/frontier.png" alt="Retailer 3" />
-    </div>
+  <div class="footerContainer"> 
+ 
+    <!-- Column 1 --> 
+    <div class="footerCol"> 
 
-    <div class="retailerLogo">
-      <img src="./assets/brightspeed.png" alt="Retailer 4" />
-    </div>
+      <div class="footerLogo"> 
+        <img src="assets/logo.png" alt="Logo"> 
+      </div> 
+ 
+      <p class="footerText"> 
+        Worldcon Tech Services LLC is your one-stop shop for TV, internet, and phone 
+        services. We provide the best deals in your area. 
+      </p> 
+ 
+      <div class="footerSocials"> 
 
-    <div class="retailerLogo">
-      <img src="./assets/earthlink.png" alt="Retailer 5" />
-    </div>
+        <a href="#" class="socialIcon"> 
+          <i class="fab fa-facebook-f"></i> 
+        </a> 
 
-    <div class="retailerLogo">
-      <img src="./assets/kinetic.png" alt="Retailer 6" />
-    </div>
+        <a href="#" class="socialIcon"> 
+          <i class="fab fa-instagram"></i> 
+        </a> 
+
+      </div> 
+
+    </div> 
+ 
+    <!-- Column 2 --> 
+    <div class="footerCol"> 
+
+      <h4>Quick Links</h4> 
+ 
+      <div class="footerLinks"> 
+        <a href="index.html" class="footerLink">Home</a> 
+        <a href="about.html" class="footerLink">About Us</a> 
+        <a href="services.html" class="footerLink active">Services</a> 
+        <a href="faq.html" class="footerLink">FAQs</a> 
+        <a href="contact.html" class="footerLink">Contact Us</a> 
+      </div> 
+
+    </div> 
+ 
+    <!-- Column 3 --> 
+    <div class="footerCol"> 
+
+      <h4>Get in connect</h4> 
+ 
+      <p class="footerText"> 
+
+        <a href="tel:+18442359639">
+          <span style="font-size: 14px;font-family:'Segoe UI';font-weight: bold;">
+            Toll-Free: +1 (844) 235-9639
+          </span>
+        </a> 
+
+        <br> 
+
+        <a href="mailto:info@worldcontechservices.com"> 
+          info@worldcontechservices.com 
+        </a> 
+
+        <br><br> 
+
+        Don't miss our future updates. 
+
+      </p> 
+
+    </div> 
+ 
+  </div> 
+
+</footer> 
+
+<!-- ==========================================
+     WELCOME CALL WIDGET
+     ========================================== -->
+
+<div class="call-widget" id="callWidget">
+
+  <div class="call-widget-header">
+
+    <button
+      class="call-widget-close"
+      id="callWidgetClose"
+      aria-label="Close call widget"
+    >
+      ×
+    </button>
 
   </div>
-</section>
-<footer class="footer">
-  <div class="footerContainer">
 
-    <!-- Column 1 -->
-    <div class="footerCol">
-      <div class="footerLogo">
-        <img src="assets/logo.png" alt="Logo">
-      </div>
+  <div class="call-widget-content">
 
-      <p class="footerText">
-        World Connect Tech is your one-stop shop for TV, internet, and phone
-        services. We provide the best deals in your area.
-      </p>
-
-      <div class="footerSocials">
-        <a href="#" class="socialIcon">
-          <i class="fab fa-facebook-f"></i>
-        </a>
-        <a href="#" class="socialIcon">
-          <i class="fab fa-instagram"></i>
-        </a>
-      </div>
+    <div class="call-widget-icon">
+      <i class="fas fa-phone-alt"></i>
     </div>
 
-    <!-- Column 2 -->
-    <div class="footerCol">
-      <h4>Quick Links</h4>
+    <h3 class="call-widget-title">
+      Need Help?
+    </h3>
 
-      <div class="footerLinks">
-        <a href="index.html" class="footerLink">Home</a>
-        <a href="about.html" class="footerLink">About Us</a>
-        <a href="services.html" class="footerLink active">Services</a>
-        <a href="faq.html" class="footerLink">FAQs</a>
-        <a href="contact.html" class="footerLink">Contact Us</a>
-      </div>
-    </div>
+    <p class="call-widget-text">
+      Speak to a Consultant Now! 📞
+    </p>
 
-    <!-- Column 3 -->
-    <div class="footerCol">
-      <h4>Get in connect</h4>
-
-      <p class="footerText">
-        <a href="tel:8883385011">888-338-5011</a>
-        <br>
-        <a href="mailto:info@worldcontechllc.com">
-          info@worldcontechllc.com
-        </a>
-        <br><br>
-        Don't miss our future updates.
-      </p>
-    </div>
+    <a
+      href="tel:+18442359639"
+      class="call-widget-phone"
+    >
+      +1 (844) 235-9639
+    </a>
 
   </div>
-</footer>
 
-  <!-- Vanta Initialization Script -->
-  <script>
-    let vantaEffect;
+</div>
 
-    function initVanta() {
-      const isMobile = window.innerWidth < 768;
+<!-- Minimized Call Widget -->
+<button
+  class="call-widget-tab"
+  id="callWidgetTab"
+  aria-label="Open call widget"
+>
+  <i class="fas fa-phone-alt"></i>
+</button>
+ 
+<!-- Vanta Initialization Script --> 
+<script> 
 
-          vantaEffect = VANTA.NET({
-  el: "#vanta-bg",
-  mouseControls: true,
-  touchControls: true,
-  gyroControls: false,
-  minHeight: 500,
-  minWidth: 200,
-  scale: 1.0,
-  scaleMobile: 1.0, 
-  points: isMobile ? 4.0 : 8.0, // ✅ reduce density
-  maxDistance: isMobile ? 20.0 : 30.0,
-  spacing: isMobile ? 22.0 : 30.0, // ✅ MUCH more spacing
-  color: 0xffffff,
-  backgroundColor: 0x3a3a3a
-});
-    }
+  let vantaEffect; 
+ 
+  function initVanta() { 
 
-    initVanta();
+    const isMobile = window.innerWidth < 768; 
+ 
+    vantaEffect = VANTA.NET({ 
+      el: "#vanta-bg", 
+      mouseControls: true, 
+      touchControls: true, 
+      gyroControls: false, 
+      minHeight: 500, 
+      minWidth: 200, 
+      scale: 1.0, 
+      scaleMobile: 1.0,  
+      points: isMobile ? 4.0 : 8.0, 
+      maxDistance: isMobile ? 20.0 : 30.0, 
+      spacing: isMobile ? 22.0 : 30.0, 
+      color: 0xffffff, 
+      backgroundColor: 0x3a3a3a 
+    }); 
 
-    window.addEventListener("resize", function () {
-      if (vantaEffect) vantaEffect.destroy();
-      initVanta();
-    });
-  </script>
-  <script src="./js/PackagesSection.js"></script>
+  } 
+ 
+  initVanta(); 
+ 
+  window.addEventListener("resize", function () { 
+
+    if (vantaEffect) vantaEffect.destroy(); 
+
+    initVanta(); 
+
+  }); 
+
+</script> 
+
+<script src="./js/PackagesSection.js"></script>
+
+<script> 
+
+  // Get the toggle button and links container 
+  const menuToggle = document.getElementById('menuToggle'); 
+  const navLinks = document.getElementById('navLinks'); 
+ 
+  // Toggle 'show' class on click 
+  menuToggle.addEventListener('click', () => { 
+    navLinks.classList.toggle('show'); 
+  }); 
+
+</script> 
+
+<!-- Welcome Call Widget Script -->
 <script>
-  // Get the toggle button and links container
-  const menuToggle = document.getElementById('menuToggle');
-  const navLinks = document.getElementById('navLinks');
 
-  // Toggle 'show' class on click
-  menuToggle.addEventListener('click', () => {
-    navLinks.classList.toggle('show');
+  const callWidget = document.getElementById('callWidget');
+  const callWidgetClose = document.getElementById('callWidgetClose');
+  const callWidgetTab = document.getElementById('callWidgetTab');
+
+  // Close the main widget and show the small tab
+  callWidgetClose.addEventListener('click', () => {
+
+    callWidget.style.display = 'none';
+    callWidgetTab.style.display = 'flex';
+
   });
+
+  // Reopen the main widget
+  callWidgetTab.addEventListener('click', () => {
+
+    callWidget.style.display = 'flex';
+    callWidgetTab.style.display = 'none';
+
+  });
+
 </script>
 
-</body>
+<!-- Hide Call Widget when Footer is visible -->
+<script>
+
+  const footer = document.querySelector('.footer');
+
+  const footerObserver = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+      if (entry.isIntersecting) {
+
+        callWidget.classList.add('hidden');
+        callWidgetTab.classList.add('hidden');
+
+      } else {
+
+        if (callWidget.style.display !== 'none') {
+
+          callWidget.classList.remove('hidden');
+
+        } else {
+
+          callWidgetTab.classList.remove('hidden');
+
+        }
+
+      }
+
+    });
+
+  }, {
+    threshold: 0.1
+  });
+
+  footerObserver.observe(footer);
+
+</script>
+ 
+</body> 
 </html>
